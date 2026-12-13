@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form | Guideliner</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="nav-container">
+    <h1 class="logo">Guideliner</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="form.html" class="active">Jelajah</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="form-container">
+
+  <form id="form">
+    <div class="form-group">
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+    </div>
+
+    <div class="form-group">
+      <label>Tujuan Outfit</label>
+      <div class="radio-group">
+        <label><input type="radio" name="tujuan" value="informal" required> Informal</label>
+        <label><input type="radio" name="tujuan" value="formal"> Formal</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Model Hijab</label>
+      <div class="radio-group">
+        <label><input type="radio" name="model" value="pashmina" required> Pashmina</label>
+        <label><input type="radio" name="model" value="segiempat"> Segi Empat</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="warna">Warna Hijab</label>
+      <select id="warna" class="select-input" required>
+        <option value="">-- Pilih Warna --</option>
+        <option value="abu">Abu-Abu</option>
+        <option value="beige">Beige</option>
+        <option value="biru">Biru</option>
+        <option value="coklat">Coklat</option>
+        <option value="hijau">Hijau</option>
+        <option value="hitam">Hitam</option>
+        <option value="kuning">Kuning</option>
+        <option value="lilac">Lilac</option>
+        <option value="maroon">Maroon</option>
+        <option value="navy">Navy</option>
+        <option value="pink">Pink</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-primary">Lihat Rekomendasi</button>
+  </form>
+</div>
+
+<footer class="footer">
+  © 2025 Guideliner. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const tujuan = document.querySelector('input[name="tujuan"]:checked').value;
+  const model = document.querySelector('input[name="model"]:checked').value;
+  const warna = document.getElementById("warna").value;
+
+  const filterOOTD = { 
+    nama, 
+    tujuan: tujuan.toUpperCase(), 
+    model: model.toUpperCase(), 
+    warna: warna.toUpperCase() 
+  };
+
+  localStorage.setItem("filterOOTD", JSON.stringify(filterOOTD));
+
+  window.location.href = "jelajah.html";
+});
+</script>
+
+</body>
+</html>
